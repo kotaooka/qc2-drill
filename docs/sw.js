@@ -1,4 +1,4 @@
-const CACHE = 'qc2-drill-v2';
+const CACHE = 'qc2-drill-v3';
 const FONT_CACHE = 'qc2-drill-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
