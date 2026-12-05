@@ -1,8 +1,8 @@
-# 開発者向け情報
+# 開発者向け情報（qc2-drill）
 
-アプリの仕組み、ビルド、テスト、問題の追加、リリースの手順です。利用方法は [README.md](README.md) を参照してください。
+アプリの仕組み、ビルド、テスト、問題の追加、リリースの手順です。利用方法は [README.md](../README.md) を参照してください。
 
-## 構成
+## ファイル構成
 
 画面・問題・数値表は `src/` に分かれており、`tools/build.py` で1つの HTML（`docs/index.html`）にまとめます。この HTML が Web 版（GitHub Pages）で、Android アプリにも同梱されます。画面側は外部ライブラリを使わず、解答記録は端末内（localStorage）だけに保存します。外部と通信するのは、設定の「更新の確認」で GitHub の API（最新リリースの版名）を読むときだけです（「GitHub で報告」や各種リンクは、ブラウザで GitHub などのページを開くだけです）。
 
@@ -37,38 +37,18 @@ android/          Android アプリ（WebView で docs/index.html を表示）
 screenshots/      README 用の画面写真
 ```
 
-## ビルドとテスト
+## 更新して公開するとき
 
-必要なもの：Python 3（`pip install scipy`）、Node.js。コマンドはリポジトリ直下で実行します。
+1. `src/res.js` の `APP.version`・`APP.date`・`history` を更新する（1行で簡潔に）。
+2. `python tools/build.py` を実行し、テストを通す。
+3. `git add -A`、`git commit`、`git push`。
+4. GitHub の Releases で、`APP.version` に `v` を付けたタグ（例：`APP.version` が `2.0.3` なら `v2.0.3`）を作って公開する。数分後に `qc2-drill.apk` が自動で添付される。
 
-```powershell
-python tools/build.py          # docs/index.html を生成
-node tests/test.js             # 生成・整合性の検査（検算用の tests/samples.json もここで作る）
-python tests/verify.py         # 計算問題の正解の照合（test.js の後に実行）
-python tests/verify3.py
-python tests/verify_dai.py     # 大問の正解の照合
-python tools/gen_tables.py     # 数値表を作り直す場合のみ
-```
+タグ名は必ず `APP.version` と一致させてください。アプリの「更新の確認」は最新リリースのタグ名と `APP.version` を比べるため、ずれていると、最新版でも「新しい版があります」と表示され続けます。タグは `v` と数字・ピリオドだけにします（`v2.0.3-beta` などは版名として読めません）。
 
-`src/` を編集したら `python tools/build.py` を実行し、`docs/index.html` も一緒にコミットしてください。`main` への push で GitHub Actions（`.github/workflows/test.yml`）が同じ検査を行い、`docs/index.html` がビルド結果と一致しているかも確認します。
+Web 版（GitHub Pages）は、`docs/index.html` を push した時点で更新されます。
 
-## 問題の追加
-
-**知識問題**：`src/bank*.js` に次の形式で追加します。選択肢は先頭が正解で、表示時にシャッフルされます。分野キーは `src/bank.js` の `CATS` を参照してください。
-
-```js
-['分野キー', '問題文', ['正解', '誤答1', '誤答2', '誤答3'], '解説'],
-```
-
-- 解説は最初の1文が「要点」として太字で表示され、残りは「詳しく」に入ります。
-- 正解の選択肢だけが長く（短く）ならないようにしてください。`node tests/lenbias.js` で偏りを確認できます。
-- 問題文を変えると解答記録の ID が変わります。既存の問題文を直すときは、5番目の要素に元の ID（元の問題文の `hash()` 値）を書くと、記録を引き継げます。
-
-**計算問題**：`src/gen*.js` に、`{q: 問題文, ch: [正解, 誤答...], ex: 解説}` を返す関数として追加します。選択肢は共通関数 `mc()` で作ると、正解の大小の位置が毎回ランダムになります。正解は必ずアプリ内の数値表（`normUp`・`tVal`・`chiVal`・`fVal`・`CC`）から計算してください（表を引いた値と正解がずれないようにするため）。追加したら `tests/verify*.py` に独立の検算を足してください。
-
-**試験日**：アプリには収録せず、利用者が設定で日付を入れます（保存先は localStorage の `qc2-exam-date`・`qc2-apply-end`）。試験回が変わってもアプリの更新は不要です。
-
-## Android アプリ
+### Android アプリ
 
 `android/` は、`docs/index.html` を WebView で表示するアプリです。
 
@@ -82,7 +62,7 @@ python tools/gen_tables.py     # 数値表を作り直す場合のみ
 
 権限：`INTERNET`、`POST_NOTIFICATIONS`（Android 13 以降、通知をオンにしたときに許可を求める）、`RECEIVE_BOOT_COMPLETED`（再起動後に通知を予約し直す）、`VIBRATE`。正確なアラームの権限は使わないため、通知は数分遅れることがあります。
 
-### ビルド（GitHub Actions）
+#### ビルド（GitHub Actions）
 
 `.github/workflows/android.yml` が APK を作ります。
 
@@ -90,7 +70,7 @@ python tools/gen_tables.py     # 数値表を作り直す場合のみ
 - リリースの公開：そのリリースに `qc2-drill.apk` を添付します。
 - 版数（versionCode）は「100＋実行番号」、版名（versionName）はリリースのタグ名です。
 
-### 署名の設定
+#### 署名の設定
 
 署名鍵はリポジトリに入れていません（第三者が同じ署名の APK を作れないようにするため）。Settings → Secrets and variables → Actions に次の4つを登録します。
 
@@ -108,24 +88,46 @@ python tools/gen_tables.py     # 数値表を作り直す場合のみ
 
 手元でビルドする場合は、`android/keystore.properties`（.gitignore 済み）に `storeFile`・`storePassword`・`keyAlias`・`keyPassword` を書きます。`storeFile` は絶対パスで書いてください（相対パスは `android/app/` から見た位置になります）。鍵をなくすと、既存のアプリに上書き更新できなくなります。
 
-## リリース手順
-
-1. `src/res.js` の `APP.version`・`APP.date`・`history` を更新する（1行で簡潔に）。
-2. `python tools/build.py` を実行し、テストを通す。
-3. `git add -A`、`git commit`、`git push`。
-4. GitHub の Releases で、`APP.version` に `v` を付けたタグ（例：`APP.version` が `2.0.3` なら `v2.0.3`）を作って公開する。数分後に `qc2-drill.apk` が自動で添付される。
-
-タグ名は必ず `APP.version` と一致させてください。アプリの「更新の確認」は最新リリースのタグ名と `APP.version` を比べるため、ずれていると、最新版でも「新しい版があります」と表示され続けます。タグは `v` と数字・ピリオドだけにします（`v2.0.3-beta` などは版名として読めません）。
-
-Web 版（GitHub Pages）は、`docs/index.html` を push した時点で更新されます。
-
-## バージョン
+### バージョン
 
 `src/res.js` の `APP.version` で管理し、アプリの設定画面と最下部に表示しています。形式は `メジャー.マイナー.パッチ`（例 `2.0.3`）で、更新の確認では数字ごとに大小を比べます（`2.0.10` は `2.0.9` より新しい）。
 
+## テスト
+
+必要なもの：Python 3（`pip install scipy`）、Node.js。コマンドはリポジトリ直下で実行します。
+
+```powershell
+python tools/build.py          # docs/index.html を生成
+node tests/test.js             # 生成・整合性の検査（検算用の tests/samples.json もここで作る）
+python tests/verify.py         # 計算問題の正解の照合（test.js の後に実行）
+python tests/verify3.py
+python tests/verify_dai.py     # 大問の正解の照合
+python tools/gen_tables.py     # 数値表を作り直す場合のみ
+```
+
+`src/` を編集したら `python tools/build.py` を実行し、`docs/index.html` も一緒にコミットしてください。`main` への push で GitHub Actions（`.github/workflows/test.yml`）が同じ検査を行い、`docs/index.html` がビルド結果と一致しているかも確認します。
+
+## 実装のメモ
+
+### 問題の追加
+
+**知識問題**：`src/bank*.js` に次の形式で追加します。選択肢は先頭が正解で、表示時にシャッフルされます。分野キーは `src/bank.js` の `CATS` を参照してください。
+
+```js
+['分野キー', '問題文', ['正解', '誤答1', '誤答2', '誤答3'], '解説'],
+```
+
+- 解説は最初の1文が「要点」として太字で表示され、残りは「詳しく」に入ります。
+- 正解の選択肢だけが長く（短く）ならないようにしてください。`node tests/lenbias.js` で偏りを確認できます。
+- 問題文を変えると解答記録の ID が変わります。既存の問題文を直すときは、5番目の要素に元の ID（元の問題文の `hash()` 値）を書くと、記録を引き継げます。
+
+**計算問題**：`src/gen*.js` に、`{q: 問題文, ch: [正解, 誤答...], ex: 解説}` を返す関数として追加します。選択肢は共通関数 `mc()` で作ると、正解の大小の位置が毎回ランダムになります。正解は必ずアプリ内の数値表（`normUp`・`tVal`・`chiVal`・`fVal`・`CC`）から計算してください（表を引いた値と正解がずれないようにするため）。追加したら `tests/verify*.py` に独立の検算を足してください。
+
+**試験日**：アプリには収録せず、利用者が設定で日付を入れます（保存先は localStorage の `qc2-exam-date`・`qc2-apply-end`）。試験回が変わってもアプリの更新は不要です。
+
 ## コードの根拠（規格・資料）
 
-コードの各所が依っている規格・表・資料。`` の中はその根拠を使う宣言。
+コードの各所が依っている規格・表・資料です。`` の中は、その根拠を使っている宣言です。
 
 ### `android/app/src/main/java/app/qc2drill/MainActivity.java`
 
