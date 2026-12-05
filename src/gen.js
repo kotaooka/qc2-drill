@@ -1,10 +1,7 @@
-// ===== 計算問題ジェネレータ（数値は毎回ランダム） =====
-// 数値表 T（tables.json）を参照して正解を計算する。表と答えの値が必ず一致するようにするため。
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const fx=(v,d)=>{const s=(Math.round(v*10**d)/10**d).toFixed(d);return Number(s)===0?s.replace('-',''):s;};
 const sq=Math.sqrt;
-// 正規分布の上側確率（K は小数2桁に丸めて表を引く）
 function normUp(K){K=Math.round(K*100)/100;if(K<0)return 1-normUp(-K);if(K>3.09)return 0.001;const r=Math.floor(K*10+1e-9),c=Math.round(K*100)-r*10;return T.norm[r][c];}
 function tVal(df,P){const i=T.t.df.indexOf(df);return T.t.v[i][T.t.P.indexOf(P)];}
 function chiVal(df,P){const i=T.chi2.df.indexOf(df);return T.chi2.v[i][T.chi2.P.indexOf(P)];}
@@ -12,14 +9,11 @@ function fVal(f1,f2,a){return T.F[String(a)][T.F.f2.indexOf(f2)][T.F.f1.indexOf(
 const CC={2:{A2:1.880,D3:null,D4:3.267,d2:1.128},3:{A2:1.023,D3:null,D4:2.574,d2:1.693},4:{A2:0.729,D3:null,D4:2.282,d2:2.059},5:{A2:0.577,D3:null,D4:2.114,d2:2.326},6:{A2:0.483,D3:null,D4:2.004,d2:2.534},7:{A2:0.419,D3:0.076,D4:1.924,d2:2.704},8:{A2:0.373,D3:0.136,D4:1.864,d2:2.847},9:{A2:0.337,D3:0.184,D4:1.816,d2:2.970},10:{A2:0.308,D3:0.223,D4:1.777,d2:3.078}};
 const comb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;};
 const binP=(n,k,p)=>comb(n,k)*p**k*(1-p)**(n-k);
-// 選択肢を作る：正解の大小順位（最小〜最大）を毎回ランダムに決め、その順位になるように誤答を選ぶ。
-// 誤答は「よくある計算ミス」の候補を優先し、足りない側は正解から8〜50%ずらした近傍値で補う。
 function mc(ans,wrong,fmt){
   const A=fmt(ans),set=new Set([A]);
   const dec=(String(A).match(/\.(\d+)/)||['',''])[1].length,step=10**-dec;
   const lo=[],hi=[];
   for(const w of wrong){if(w==null||!isFinite(w))continue;const s=fmt(w);if(set.has(s))continue;set.add(s);(w<ans?lo:hi).push([w,s]);}
-  // 値域の推定：正解と誤答候補がすべて0〜1なら確率とみなし、近傍値も0〜1に収める
   const all=[ans,...lo.map(x=>x[0]),...hi.map(x=>x[0])];
   const prob=all.every(v=>v>=0&&v<=1),pos=ans>0;
   const near=(side,base=ans)=>{for(let t=0;t<40;t++){
@@ -31,16 +25,13 @@ function mc(ans,wrong,fmt){
     return null;};
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   shuffle(lo);shuffle(hi);
-  // 目標の順位 r：正解より小さい誤答の数（0〜3）
   const order=shuffle([0,1,2,3]);
   for(const r of order){
     const L=lo.slice(0,r),H=hi.slice(0,3-r);
-    // 近傍値は外側へ連ねて作る（正解のまわりに誤答が集まり、真ん中の値が正解だと見抜かれるのを防ぐ）
     while(L.length<r){const b=Math.min(ans,...L.map(x=>x[0]));const x=near(-1,b);if(!x)break;L.push(x);}
     while(H.length<3-r){const b=Math.max(ans,...H.map(x=>x[0]));const x=near(1,b);if(!x)break;H.push(x);}
     if(L.length===r&&H.length===3-r)return[A,...L.map(x=>x[1]),...H.map(x=>x[1])];
   }
-  // どの順位でも作れない場合（値域が狭いなど）は、作れたものから4つにする
   const out=[A,...lo.map(x=>x[1]),...hi.map(x=>x[1])];
   while(out.length<4){const x=near(out.length%2?1:-1)||near(1)||near(-1);if(!x)break;out.push(x[1]);}
   return out.slice(0,4);

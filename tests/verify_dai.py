@@ -1,5 +1,3 @@
-# 本試験形式の計算セット（m01〜m16 の計算セットと c01〜c07、p16、p17）の正解を scipy で独立に再計算して照合する
-# 使い方（リポジトリ直下で）: python tests/verify_dai.py
 import json, math, re, subprocess
 from scipy import stats
 import pathlib; _src=pathlib.Path(__file__).resolve().parent.parent/'src'; src=''.join((_src/f).read_text(encoding='utf8') for f in ('dai.js','dai2.js','dai3.js'))
@@ -30,7 +28,6 @@ exp['m15']=[f(Se2,1),'6','12',f(Ve2,2),f((9.0/6)/Ve2,2),'有意でない' if (9.
 N=21+6; cv=max(r for r in range(N) if stats.binom.cdf(r,N,0.5)<=0.025)
 exp['m16']=['中央値','除く',str(N),str(cv),'有意であり、正の大波の相関がある' if 6<=cv else '有意でない','差の符号']
 
-# ---- v1.4.0 複合大問 ----
 tc=stats.t.isf(0.025,9); h=tc*math.sqrt(0.4); t0=2.4/math.sqrt(0.4)
 lo2=36/stats.chi2.isf(0.025,9); hi2=36/stats.chi2.isf(0.975,9)
 exp['c01']=['H1：μ≠50.0',f(t0,2),'有意である' if abs(t0)>=tc else '有意でない',f(52.4-h,2)+' 〜 '+f(52.4+h,2),f(lo2,2)+' 〜 '+f(hi2,2)]

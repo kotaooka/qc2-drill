@@ -1,7 +1,4 @@
-// ===== 計算問題ジェネレータ（v1.2.0：レベル表との差分を埋める追加分） =====
-// X̄−s 管理図の係数（c4 から算出。n≦5 は B3 なし）
 const CS={2:{A3:2.659,B3:null,B4:3.267},3:{A3:1.954,B3:null,B4:2.568},4:{A3:1.628,B3:null,B4:2.266},5:{A3:1.427,B3:null,B4:2.089},6:{A3:1.287,B3:0.030,B4:1.970},7:{A3:1.182,B3:0.118,B4:1.882},8:{A3:1.099,B3:0.185,B4:1.815},9:{A3:1.032,B3:0.239,B4:1.761},10:{A3:0.975,B3:0.284,B4:1.716}};
-// 符号検定表（両側）：N に対する判定個数。少ないほうの個数がこれ以下なら有意
 function signVal(N,a){const i=T.sign.n.indexOf(N);return a===0.01?T.sign.v01[i]:T.sign.v05[i];}
 const CI=(c,h,d)=>`${fx(c-h,d)} 〜 ${fx(c+h,d)}`;
 Object.assign(G,{
@@ -118,7 +115,6 @@ g_msa:{cat:'data',f(){
   ch:mc(ans,[sot-sm,sq(sot*sot+sm*sm),sot*sot-sm*sm,sot/sm],v=>fx(v,2)),
   ex:`分散の加法性よりσ測定値²＝σ製品²＋σ測定²。σ製品＝√(${sot}²−${sm}²)＝√(${fx(sot*sot,4)}−${fx(sm*sm,2)})＝${fx(ans,2)}。標準偏差どうしの引き算（${fx(sot-sm,2)}）は誤り。`};}},
 g_oc2:{cat:'samp',f(){
-  // gen.js の g_oc（合格確率）と対になる問題：p0 での不合格確率＝生産者危険 α を求める
   const n=pick([5,8,10,15,20]),c=pick([0,1,2]),p=pick([0.02,0.05,0.10]);
   let L=0;for(let k=0;k<=c;k++)L+=binP(n,k,p);
   const terms=[...Array(c+1)].map((_,k)=>k===0?`${fx(1-p,2)}^${n}`:`${fx(comb(n,k),0)}×${p}${k>1?'^'+k:''}×${fx(1-p,2)}^${n-k}`).join('＋');

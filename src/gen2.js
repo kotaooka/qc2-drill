@@ -1,5 +1,3 @@
-// ===== 計算問題ジェネレータ（追加分） =====
-// 判定付きの選択肢を作る補助：値と判定文の組合せで4択にする
 function combo(ans,alts){const ch=[ans];for(const a of alts)if(a&&!ch.includes(a)&&ch.length<4)ch.push(a);return ch;}
 Object.assign(G,{
 g_normInv:{cat:'dist',f(){
@@ -59,7 +57,6 @@ g_ptCI:{cat:'test',f(){
   ch:mc(h,[1.645*sq(p*(1-p)/n),1.960*sq(p*(1-p)),1.960*sq(p/n)],F),
   ex:`p＝${x}／${n}＝${fx(p,3)}。p ± 1.960√(p(1−p)／n)＝${fx(p,3)} ± 1.960×√(${fx(p,3)}×${fx(1-p,3)}／${n})＝${fx(p,3)} ± ${fx(h,3)}。`};}},
 g_cross:{cat:'test',f(){
-  // 2×2分割表のχ²（補正なし）
   let a,b,c,d;do{a=rnd(30,60);b=rnd(3,15);c=rnd(30,60);d=rnd(3,20);}while(Math.abs(b/(a+b)-d/(c+d))<0.04);
   const N=a+b+c+d,r1=a+b,r2=c+d,k1=a+c,k2=b+d;const E=[r1*k1/N,r1*k2/N,r2*k1/N,r2*k2/N],O=[a,b,c,d];const chi=O.reduce((s,o,i)=>s+(o-E[i])**2/E[i],0);const sig=chi>=3.841;
   const L=(v,g)=>`χ0²＝${fx(v,2)}、${g?'有意（ラインと不適合の発生は関連がある）':'有意でない'}`;

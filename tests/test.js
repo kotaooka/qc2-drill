@@ -1,4 +1,3 @@
-// 生成問題の自己検査＋独立検算用サンプル出力
 const fs=require('fs');
 const T=JSON.parse(fs.readFileSync(__dirname+'/../src/tables.json'));
 eval(['bank.js','bank2.js','bank3.js','bank4.js','bank5.js','bank6.js','bank7.js','gen.js','gen2.js','gen3.js'].map(f=>fs.readFileSync(__dirname+'/../src/'+f,'utf8')).join('\n')+';globalThis.G=G;globalThis.KB=KB;globalThis.CATS=CATS;');
@@ -13,7 +12,6 @@ const cnt={};for(const k of KB)cnt[k[0]]=(cnt[k[0]]||0)+1;for(const g of Object.
 console.log('bad',bad,'short',short,'KB',KB.length,'G',Object.keys(G).length);console.log(JSON.stringify(cnt));
 const out=[];for(const id of ['g_cross','g_t2','g_paired','g_chiCI','g_normInv','g_doeCI','g_t0','g_mtbf','g_cpR','g_rs','g_Fci','g_t2ci','g_welch','g_pairedCI','g_p2','g_c1','g_cCI','g_c2','g_xbars','g_uchart','g_varsamp','g_two_nr','g_serial','g_regF','g_msa','g_statdist','g_oc2','g_relT'])for(let i=0;i<30;i++){const r=G[id].f();out.push({id,q:r.q,a:r.ch[0]});}
 fs.writeFileSync(__dirname+'/samples.json',JSON.stringify(out));
-// 本試験形式セットの整合性検査
 eval(fs.readFileSync(__dirname+'/../src/dai.js','utf8')+fs.readFileSync(__dirname+'/../src/dai2.js','utf8')+fs.readFileSync(__dirname+'/../src/dai3.js','utf8')+';globalThis.DAI=DAI;');
 let dbad=0;const KANA='アイウエオカキクケコサシスセソタチツテト';const seen=new Set();
 for(const s of DAI){
@@ -28,7 +26,6 @@ for(const s of DAI){
 }
 const nx=DAI.reduce((a,s)=>a+(s.type==='ox'?s.items.length:s.ans.length),0);
 console.log('DAI sets',DAI.length,'items',nx,'bad',dbad);
-// 出題範囲（レベル表）の全項目に問題が割り当てられているか
 eval(fs.readFileSync(__dirname+'/../src/syllabus.js','utf8')+';globalThis.SYL=SYL;');
 const txt=[];KB.forEach(k=>txt.push({cat:k[0],t:k[1]+' '+k[2].join(' ')+' '+k[3]}));
 DAI.forEach(d=>{if(d.type==='ox')d.items.forEach(i=>txt.push({cat:i[3]||d.cat,t:i[0]+' '+i[2]}));else d.ans.forEach((a,k)=>txt.push({cat:d.cat,t:d.stem+' '+d.opts[a]+' '+d.ex[k]}));});

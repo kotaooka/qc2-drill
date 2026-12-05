@@ -7,9 +7,6 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.webkit.JavascriptInterface;
 
-/**
- * Web（index.html）から呼ぶアプリ側の機能。JavaScript では window.QC2App として見える。
- */
 public class Bridge implements Runnable {
     private final Activity act;
 
@@ -17,7 +14,6 @@ public class Bridge implements Runnable {
         this.act = act;
     }
 
-    /** リマインダーのオン／オフと時刻を保存して予約し直す。オンにしたとき、必要なら通知の許可を求める */
     @JavascriptInterface
     public void setReminder(boolean on, int h, int m) {
         try {
@@ -29,7 +25,6 @@ public class Bridge implements Runnable {
         }
     }
 
-    /** 今日の解答数・目標・連続日数を保存する（通知を出すかどうかの判断に使う） */
     @JavascriptInterface
     public void setStatus(String day, int today, int goal, int streak) {
         try {
@@ -39,7 +34,6 @@ public class Bridge implements Runnable {
         }
     }
 
-    /** 通知が許可されているか（Android の設定でオフにされていれば false） */
     @JavascriptInterface
     public boolean notifAllowed() {
         try {
@@ -50,7 +44,6 @@ public class Bridge implements Runnable {
         }
     }
 
-    /** 動作確認用：いますぐ通知を1件出す */
     @JavascriptInterface
     public void testNotify() {
         try {
@@ -59,7 +52,6 @@ public class Bridge implements Runnable {
         }
     }
 
-    /** UI スレッドで通知の許可を求める（Android 13 以降） */
     @Override
     public void run() {
         if (Build.VERSION.SDK_INT >= 33

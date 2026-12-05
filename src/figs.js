@@ -1,5 +1,3 @@
-// ===== 解説の図（SVG） =====
-// 問題文・解説の言葉から図を1つ選んで、解説の下に表示する。色はテーマの色（CSS 変数）に従う
 const FIG={
  norm(o){const K=o.k!=null?Math.min(3.2,Math.max(0.2,o.k)):1.96,two=o.two;
   const X=z=>20+(z+3.6)/7.2*280,Y=z=>132-112*Math.exp(-z*z/2),pts=[];for(let z=-3.6;z<=3.6001;z+=0.08)pts.push(`${X(z).toFixed(1)},${Y(z).toFixed(1)}`);
@@ -63,7 +61,6 @@ const FIG={
    <text class="f-okt" x="${X(3.6)}" y="${Y(6.4)}" text-anchor="end">ŷ＝a＋bx</text><text x="300" y="146" text-anchor="end">x</text><text x="36" y="14">y</text>`,
    cap:'散布図と回帰直線：最小二乗法はy方向の残差の平方和を最小にする。相関係数rは直線的な関係の強さ（−1〜1）'};},
 };
-// 文章から図を選ぶ（上から優先）
 const FIGRULES=[['oc',/OC曲線|OC 曲線|生産者危険|消費者危険|合格確率|合格する確率/],['bathtub',/バスタブ|初期故障|摩耗故障|偶発故障/],['rel',/直列系|並列系|並列に|直列に|冗長|並列部分|並列ブロック/],
  ['cap',/工程能力|Cpk|Cp[＝ は]/],['cc',/管理図|管理限界|UCL|LCL/],['pareto',/パレート/],['scatter',/相関係数|散布図|回帰直線|回帰係数|寄与率/],
  ['norm',/正規分布|上側確率|標準正規|K＝\d/],['two',/棄却域|両側検定|有意水準|棄却限界/]];

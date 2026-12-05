@@ -122,3 +122,35 @@ Web 版（GitHub Pages）は、`docs/index.html` を push した時点で更新�
 ## バージョン
 
 `src/res.js` の `APP.version` で管理し、アプリの設定画面と最下部に表示しています。形式は `メジャー.マイナー.パッチ`（例 `2.0.3`）で、更新の確認では数字ごとに大小を比べます（`2.0.10` は `2.0.9` より新しい）。
+
+## コードの根拠（規格・資料）
+
+コードの各所が依っている規格・表・資料。`` の中はその根拠を使う宣言。
+
+### `android/app/src/main/java/app/qc2drill/MainActivity.java`
+
+- `public class MainActivity extends Activity {`：同梱した index.html を WebView で表示するだけのアクティビティ。 assets を https://appassets.androidplatform.net/assets/ として配信し、 通常のWebページと同じオリジンで localStorage（進捗の保存）が確実に動くようにしている。
+
+### `src/formulas.js`
+
+- `const FORMULAS = [`：===== 公式集（資料タブ） =====
+
+### `src/gen.js`
+
+- `const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));`：数値表 T（tables.json）を参照して正解を計算する。表と答えの値が必ず一致するようにするため。
+
+### `src/res.js`
+
+- `const APP = {`：===== バージョン情報と資料（公式ページ・規格） =====
+- `const REFS = {`：分野ごとの関連規格（番号は JIS 検索でそのまま使える形）
+
+### `src/syllabus.js`
+
+- `const SYL_VER = 'Ver.20150130.2';`：===== 出題範囲（品質管理検定レベル表 Ver.20150130.2 の2級欄）と問題の対応 =====
+
+### `src/template.html`
+
+- `let practiceSub='drill',resSub='formulas';`：下部ナビの「演習」「資料」で前回開いていた画面（資料は公式集から開く）
+- `const A=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)`：===== 資料 =====
+- `function refLine(cat){`：解説の下に出す「関連規格」の1行。タップで資料タブの該当分野へ移動する
+- `function openRes(cat){`：演習・模試の状態は保ったまま資料タブへ移り、該当分野の行を強調する（タブで戻れば続きから）

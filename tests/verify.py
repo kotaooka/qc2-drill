@@ -1,5 +1,3 @@
-# 生成問題の正解をscipyで独立に再計算して照合する
-# 使い方（リポジトリ直下で）: python tests/verify.py
 import json,re,math
 from scipy import stats
 import pathlib;S=json.load(open(pathlib.Path(__file__).resolve().parent/'samples.json',encoding='utf8'))

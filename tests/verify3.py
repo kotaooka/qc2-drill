@@ -1,12 +1,9 @@
-# v1.2.0 で追加した計算問題の正解を scipy で独立に再計算して照合する（先に node test.js を実行）
-# 使い方（リポジトリ直下で）: python tests/verify3.py
 import json, re, math, pathlib
 from scipy import stats
 from scipy.special import gammaln
 S=json.load(open(pathlib.Path(__file__).resolve().parent/'samples.json',encoding='utf8'))
 nums=lambda s:[float(x) for x in re.findall(r'-?\d+(?:\.\d+)?',re.sub(r'[ut]0＝|F0＝|X̄U＝','＝',s))]
-def close(a,b,d,tbl=0.002): return abs(a-b)<=0.5*10**-d+abs(b)*tbl+1e-9   # 表示桁の丸め＋数値表の丸めを許容
-# F表（小数2桁）や係数（小数3桁）を介する値は、表の丸めの影響が大きいので相対0.6%まで許容
+def close(a,b,d,tbl=0.002): return abs(a-b)<=0.5*10**-d+abs(b)*tbl+1e-9
 TF=0.006
 def g(p,s): m=re.search(p,s); return [float(x) for x in m.groups()]
 def c4(n): return math.sqrt(2/(n-1))*math.exp(gammaln(n/2)-gammaln((n-1)/2))
