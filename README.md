@@ -1,11 +1,25 @@
-# QC2級ドリル（qc2-drill）
+<div align="center">
 
-品質管理検定（QC検定）2級の「手法」と「実践」を、スマートフォンで毎日少しずつ学べる学習アプリです。ブラウザで使う Web 版と、Android アプリ版があります。無料で、広告もありません。
+<img src="docs/icons/icon-512.png" width="112" alt="">
 
-**[▶ Web 版を開く](https://kotaooka.github.io/qc2-drill/)**　｜　**[⬇ Android アプリ（APK）をダウンロード](https://github.com/kotaooka/qc2-drill/releases/latest)**
+<h1>QC2級ドリル（qc2-drill）</h1>
 
-- **記録はこの端末の中だけに保存し、この端末の外には送りません**
-- 画面の字体（BIZ UDPゴシック・IBM Plex Mono）は Google Fonts から読み込むため、開いたときに Google のサーバーへ接続します
+<p><b>品質管理検定（QC検定）2級の「手法」と「実践」を、スマートフォンで毎日少しずつ学べる学習アプリです。</b><br>
+ブラウザで使う Web 版と、Android アプリ版があります。無料で、広告もありません。</p>
+
+<p>
+<a href="https://kotaooka.github.io/qc2-drill/"><b>Web 版を開く</b></a> ·
+<a href="https://github.com/kotaooka/qc2-drill/releases/latest"><b>Android アプリ（APK）</b></a> ·
+<a href="https://kotaooka.github.io/qc-workbench/"><b>QC Workbench</b></a> ·
+<a href="#特長"><b>特長</b></a>
+</p>
+
+<p>
+<a href="https://github.com/kotaooka/qc2-drill/releases/latest"><img src="https://img.shields.io/github/v/release/kotaooka/qc2-drill?style=flat&color=1D5C7A" alt="Release"></a>
+<a href="https://github.com/kotaooka/qc2-drill/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/kotaooka/qc2-drill/test.yml?branch=main&style=flat&label=tests" alt="tests"></a>
+<img src="https://img.shields.io/badge/Android-APK-1D5C7A?style=flat" alt="Android APK">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/kotaooka/qc2-drill?style=flat&color=1D5C7A" alt="License"></a>
+</p>
 
 <p>
 <img src="screenshots/home.png" width="180" alt="ホーム画面：試験日までの日数、今日の目標、今日の復習">
@@ -13,6 +27,11 @@
 <img src="screenshots/dai.png" width="180" alt="本試験形式：本文の空欄をタップして選び、まとめて採点">
 <img src="screenshots/explain.png" width="180" alt="解説：要点と詳しい説明、正規分布の図">
 </p>
+
+</div>
+
+- **記録はこの端末の中だけに保存し、この端末の外には送りません**
+- 画面の字体（BIZ UDPゴシック・IBM Plex Mono）は Google Fonts から読み込むため、開いたときに Google のサーバーへ接続します
 
 ## 特長
 
